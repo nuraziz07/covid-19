@@ -7,7 +7,7 @@ import svgr from "vite-plugin-svgr";
 export default defineConfig({
   plugins: [svgr({ svgrOptions: { icon: true } }), react()],
   build: {
-    outDir: "build",
+    outDir: "dist",
     rollupOptions: {
       output: {
         manualChunks: (id) => {
@@ -15,6 +15,9 @@ export default defineConfig({
         },
       },
     },
+  },
+  css: {
+    transformer: 'postcss',
   },
   resolve: {
     alias: [{ find: "@", replacement: path.resolve(__dirname, "src") }],
